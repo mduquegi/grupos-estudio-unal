@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: app
       POSTGRES_DB: grupos_unal
     ports:
-      - "5433:5432"
+      - "5433:5432"   # solo para revisar la BD durante el desarrollo
     volumes:
       - datos:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
@@ -24,8 +24,6 @@ services:
       DATABASE_URL: postgres://app:app@db:5432/grupos_unal
       JWT_SECRET: ${JWT_SECRET}
       PORT: 3001
-    ports:
-      - "3001:3001"   # temporal, solo para probar. En el Paso 4 lo quitamos
     depends_on:
       db:
         condition: service_healthy
@@ -37,11 +35,18 @@ services:
       DATABASE_URL: postgres://app:app@db:5432/grupos_unal
       JWT_SECRET: ${JWT_SECRET}
       PORT: 3002
-    ports:
-      - "3002:3002"   # temporal, solo para probar
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: grupos-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - ms-usuarios
+      - ms-grupos
 
 volumes:
   datos:

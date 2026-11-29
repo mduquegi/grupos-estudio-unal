@@ -1,0 +1,151 @@
+:root {
+  --primario: #7b1d2e;         /* vino tinto */
+  --primario-oscuro: #5c1422;
+  --primario-suave: #f6eaec;
+  --fondo: #f6f4f4;
+  --texto: #231c1d;
+  --suave: #6b5f61;
+  --borde: #e3dcdd;
+  --error: #b3261e;
+  --exito: #2e7d4f;
+  --radio: 12px;
+}
+
+/* Hace que el atributo hidden siempre oculte, aunque el elemento tenga otro display */
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+h1, h2 { margin: 0 0 0.5rem; }
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+/* ---------- Pantalla de acceso ---------- */
+.pagina-acceso {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.acceso {
+  width: 100%;
+  max-width: 420px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(92, 20, 34, 0.12);
+}
+
+.acceso-encabezado {
+  background: var(--primario);
+  color: #fff;
+  text-align: center;
+  padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.escudo {
+  width: 240px;
+  max-width: 100%;
+  filter: brightness(0) invert(1);  /* escudo negro → blanco */
+}
+
+.acceso-encabezado h1 { font-size: 1.35rem; margin: 1.1rem 0 0.25rem; }
+.acceso-encabezado p { margin: 0; opacity: 0.85; font-size: 0.95rem; }
+
+.acceso-cuerpo { padding: 1.5rem; }
+
+.pestanas { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+.pestanas button {
+  flex: 1;
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--suave);
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pestanas button.activa {
+  background: var(--primario-suave);
+  border-color: var(--primario);
+  color: var(--primario);
+  font-weight: 600;
+}
+
+/* ---------- Formularios ---------- */
+form { display: flex; flex-direction: column; gap: 0.85rem; }
+label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--primario);
+  outline-offset: 1px;
+}
+
+/* ---------- Botones ---------- */
+.boton-principal, .boton-secundario {
+  font: inherit;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--primario);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.boton-principal { background: var(--primario); color: #fff; margin-top: 0.25rem; }
+.boton-principal:hover { background: var(--primario-oscuro); }
+.boton-secundario { background: #fff; color: var(--primario); }
+
+.mensaje { min-height: 1.2em; margin: 1rem 0 0; font-size: 0.9rem; }
+.mensaje.error { color: var(--error); }
+.mensaje.exito { color: var(--exito); }
+
+/* ---------- Páginas con sesión ---------- */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: var(--primario);
+  color: #fff;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+.logo img {
+  height: 38px;
+  filter: brightness(0) invert(1);
+  padding-right: 0.9rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+}
+.barra nav { display: flex; gap: 1rem; align-items: center; }
+.barra .boton-secundario {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.barra .boton-secundario:hover { background: rgba(255, 255, 255, 0.12); }
+
+.contenedor { max-width: 900px; margin: 0 auto; padding: 1.5rem; }

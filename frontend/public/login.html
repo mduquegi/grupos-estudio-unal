@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar · Grupos de Estudio UNAL</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="pagina-acceso">
+  <main class="tarjeta acceso">
+
+    <div class="acceso-encabezado">
+      <img src="img/escudo-unal.png" alt="Universidad Nacional de Colombia" class="escudo">
+      <h1>Grupos de Estudio</h1>
+      <p>Encuentra con quién estudiar para tu próximo parcial.</p>
+    </div>
+
+    <div class="acceso-cuerpo">
+      <div class="pestanas">
+        <button type="button" id="tab-login" class="activa">Iniciar sesión</button>
+        <button type="button" id="tab-registro">Crear cuenta</button>
+      </div>
+
+      <!-- Formulario de INICIO DE SESIÓN -->
+      <form id="form-login">
+        <label>Correo institucional
+          <input type="email" name="correo" placeholder="usuario@unal.edu.co" autocomplete="email" required>
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="boton-principal">Ingresar</button>
+      </form>
+
+      <!-- Formulario de REGISTRO (oculto al inicio) -->
+      <form id="form-registro" hidden>
+        <label>Nombre completo
+          <input name="nombre" autocomplete="name" required>
+        </label>
+        <label>Correo institucional
+          <input type="email" name="correo" placeholder="usuario@unal.edu.co" autocomplete="email" required>
+        </label>
+        <label>Carrera
+          <input name="carrera" placeholder="Opcional">
+        </label>
+        <label>Contraseña
+          <input type="password" name="password" minlength="8" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required>
+        </label>
+        <label>Confirmar contraseña
+          <input type="password" name="confirmar" minlength="8" autocomplete="new-password" required>
+        </label>
+        <button type="submit" class="boton-principal">Crear cuenta</button>
+      </form>
+
+      <p id="mensaje" class="mensaje" role="alert"></p>
+    </div>
+
+  </main>
+
+  <script src="api.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
