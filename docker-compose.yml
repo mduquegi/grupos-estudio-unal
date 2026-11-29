@@ -30,5 +30,18 @@ services:
       db:
         condition: service_healthy
 
+  ms-grupos:
+    build: ./ms-grupos
+    container_name: grupos-ms-grupos
+    environment:
+      DATABASE_URL: postgres://app:app@db:5432/grupos_unal
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3002
+    ports:
+      - "3002:3002"   # temporal, solo para probar
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   datos:

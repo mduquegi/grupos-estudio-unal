@@ -24,6 +24,7 @@ CREATE TABLE grupos.grupos (
     id             SERIAL PRIMARY KEY,
     materia_id     INT NOT NULL REFERENCES grupos.materias(id),
     creador_id     INT NOT NULL,   -- id del usuario (vive en el otro servicio)
+    creador_nombre VARCHAR(100) NOT NULL,
     tema           VARCHAR(150) NOT NULL,
     descripcion    TEXT,
     fecha_hora     TIMESTAMPTZ NOT NULL,
@@ -39,6 +40,7 @@ CREATE TABLE grupos.grupos (
 CREATE TABLE grupos.inscripciones (
     grupo_id          INT NOT NULL REFERENCES grupos.grupos(id) ON DELETE CASCADE,
     usuario_id        INT NOT NULL,
+    usuario_nombre    VARCHAR(100) NOT NULL,
     fecha_inscripcion TIMESTAMPTZ DEFAULT NOW(),
     PRIMARY KEY (grupo_id, usuario_id)   -- impide inscribirse dos veces
 );
