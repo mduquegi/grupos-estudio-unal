@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grupos de Estudio UNAL</title>
+  <title>Buscar grupos · Grupos de Estudio UNAL</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -13,19 +13,44 @@
       <span>Grupos de Estudio</span>
     </a>
     <nav>
-      <span id="saludo"></span>
+      <a href="index.html" class="enlace activo">Buscar</a>
+      <a href="crear.html" class="enlace">Crear grupo</a>
+      <a href="mios.html" class="enlace">Mis grupos</a>
+      <span id="saludo" class="saludo"></span>
       <button id="salir" class="boton-secundario">Cerrar sesión</button>
     </nav>
   </header>
 
   <main class="contenedor">
-    <h2>Buscar grupos</h2>
-    <p>Aquí irá el buscador (Paso 4B).</p>
+    <h2>Buscar grupos de estudio</h2>
+    <p class="ayuda">Filtra por materia, modalidad o día. Solo aparecen los grupos próximos.</p>
+
+    <form id="filtros" class="tarjeta filtros">
+      <label>Materia
+        <select name="materia" id="select-materia">
+          <option value="">Todas las materias</option>
+        </select>
+      </label>
+      <label>Modalidad
+        <select name="modalidad">
+          <option value="">Todas</option>
+          <option value="presencial">Presencial</option>
+          <option value="virtual">Virtual</option>
+        </select>
+      </label>
+      <label>Día
+        <input type="date" name="fecha">
+      </label>
+      <div class="filtros-acciones">
+        <button type="submit" class="boton-principal">Buscar</button>
+        <button type="button" id="limpiar" class="boton-secundario">Limpiar</button>
+      </div>
+    </form>
+
+    <div id="resultados" class="lista-grupos"></div>
   </main>
 
   <script src="api.js"></script>
-  <script>
-    iniciarPaginaPrivada();
-  </script>
+  <script src="buscar.js"></script>
 </body>
 </html>

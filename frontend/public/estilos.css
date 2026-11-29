@@ -149,3 +149,165 @@ input:focus, select:focus, textarea:focus {
 .barra .boton-secundario:hover { background: rgba(255, 255, 255, 0.12); }
 
 .contenedor { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+
+/* =====================================================
+   Paso 4B: menú, buscador, tarjetas, detalle
+   ===================================================== */
+
+/* Enlaces del menú superior */
+.barra nav .enlace {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 0.35rem 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+.barra nav .enlace:hover { color: #fff; }
+.barra nav .enlace.activo { color: #fff; border-bottom-color: #fff; font-weight: 600; }
+.saludo {
+  opacity: 0.85;
+  font-size: 0.9rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.contenedor.estrecho { max-width: 640px; }
+.ayuda { color: var(--suave); margin: 0 0 1.25rem; }
+.volver { display: inline-block; margin-bottom: 0.5rem; color: var(--primario); text-decoration: none; }
+.volver:hover { text-decoration: underline; }
+
+/* Filtros del buscador */
+.filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+}
+.filtros-acciones { display: flex; gap: 0.5rem; }
+
+/* Lista de tarjetas */
+.lista-grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.grupo:hover {
+  border-color: var(--primario);
+  box-shadow: 0 6px 18px rgba(92, 20, 34, 0.1);
+  transform: translateY(-2px);
+}
+.grupo h3 { margin: 0; font-size: 1.05rem; }
+.grupo-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.materia {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primario);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.grupo-datos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+/* Etiquetas de estado */
+.estado {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.estado-abierto    { background: #e3f3e9; color: #1e6b40; }
+.estado-lleno      { background: #fdf0d8; color: #8a5a00; }
+.estado-cancelado  { background: #f3e1e1; color: #9b2c2c; }
+.estado-finalizado { background: #ececec; color: #555; }
+
+.insignia {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primario-suave);
+  color: var(--primario);
+}
+
+/* Mensajes de lista vacía / cargando */
+.vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--suave);
+  padding: 2.5rem 1rem;
+  background: #fff;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+}
+.vacio a { color: var(--primario); font-weight: 600; }
+.vacio.error { color: var(--error); }
+
+/* Detalle de un grupo */
+.detalle { margin-bottom: 1rem; }
+.detalle h2 { margin-top: 0.75rem; }
+.descripcion { color: var(--suave); white-space: pre-line; }
+.datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.datos dt { font-weight: 600; color: var(--suave); }
+.datos dd { margin: 0; }
+.datos a { color: var(--primario); word-break: break-all; }
+.acciones { display: flex; gap: 0.75rem; }
+.aviso { margin: 0; color: var(--suave); font-style: italic; }
+
+.integrantes { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+.integrantes li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--fondo);
+  border-radius: 8px;
+}
+.integrantes .insignia { align-self: center; }
+
+/* Botones extra */
+.boton-peligro {
+  font: inherit;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+.boton-peligro:hover { background: #fdecea; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Formulario de crear: dos campos en la misma fila */
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.pestanas-mios { max-width: 360px; }
+
+/* Pantallas pequeñas (celular) */
+@media (max-width: 720px) {
+  .barra { flex-wrap: wrap; gap: 0.75rem; }
+  .barra nav { flex-wrap: wrap; gap: 0.75rem; }
+  .saludo { display: none; }
+  .filtros, .fila { grid-template-columns: 1fr; }
+}

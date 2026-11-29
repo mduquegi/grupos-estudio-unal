@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear grupo · Grupos de Estudio UNAL</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="logo" href="index.html">
+      <img src="img/escudo-unal.png" alt="Universidad Nacional de Colombia">
+      <span>Grupos de Estudio</span>
+    </a>
+    <nav>
+      <a href="index.html" class="enlace">Buscar</a>
+      <a href="crear.html" class="enlace activo">Crear grupo</a>
+      <a href="mios.html" class="enlace">Mis grupos</a>
+      <span id="saludo" class="saludo"></span>
+      <button id="salir" class="boton-secundario">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="contenedor estrecho">
+    <h2>Crear grupo de estudio</h2>
+    <p class="ayuda">Quedarás inscrito automáticamente como organizador.</p>
+
+    <form id="form-crear" class="tarjeta">
+      <label>Materia
+        <select name="materia_id" id="select-materia" required>
+          <option value="">Selecciona una materia</option>
+        </select>
+      </label>
+
+      <label>Tema
+        <input name="tema" maxlength="150" placeholder="Ej: Parcial 2 — derivadas" required>
+      </label>
+
+      <label>Descripción
+        <textarea name="descripcion" rows="3" placeholder="Opcional: qué van a repasar, qué deben llevar…"></textarea>
+      </label>
+
+      <div class="fila">
+        <label>Fecha y hora
+          <input type="datetime-local" name="fecha_hora" id="fecha" required>
+        </label>
+        <label>Cupo máximo
+          <input type="number" name="cupo_maximo" min="2" max="20" value="4" required>
+        </label>
+      </div>
+
+      <label>Modalidad
+        <select name="modalidad" id="modalidad" required>
+          <option value="presencial">Presencial</option>
+          <option value="virtual">Virtual</option>
+        </select>
+      </label>
+
+      <label><span id="etiqueta-lugar">Lugar</span>
+        <input name="lugar_o_enlace" id="lugar" maxlength="255" placeholder="Ej: Biblioteca Central, piso 2" required>
+      </label>
+
+      <button type="submit" class="boton-principal">Crear grupo</button>
+    </form>
+
+    <p id="mensaje" class="mensaje" role="alert"></p>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="crear.js"></script>
+</body>
+</html>

@@ -72,3 +72,34 @@ function formatearFecha(fechaIso) {
     hour: 'numeric', minute: '2-digit',
   });
 }
+
+// ---------- Tarjeta de grupo (la usan el buscador y "Mis grupos") ----------
+const ETIQUETAS_ESTADO = {
+  abierto: 'Abierto',
+  lleno: 'Lleno',
+  cancelado: 'Cancelado',
+  finalizado: 'Finalizado',
+};
+
+function tarjetaGrupo(g) {
+  const libres = g.cupo_maximo - g.inscritos;
+  const lugar = g.modalidad === 'virtual' ? 'Virtual' : escapar(g.lugar_o_enlace);
+  const textoLibres = g.estado === 'abierto'
+    ? ` · ${libres} ${libres === 1 ? 'libre' : 'libres'}`
+    : '';
+
+  return `
+    <a class="tarjeta grupo" href="grupo.html?id=${g.id}">
+      <div class="grupo-cabecera">
+        <span class="materia">${escapar(g.materia)}</span>
+        <span class="estado estado-${g.estado}">${ETIQUETAS_ESTADO[g.estado]}</span>
+      </div>
+      <h3>${escapar(g.tema)}</h3>
+      <ul class="grupo-datos">
+        <li>${formatearFecha(g.fecha_hora)}</li>
+        <li>${lugar}</li>
+        <li>${g.inscritos}/${g.cupo_maximo} cupos${textoLibres}</li>
+      </ul>
+      ${g.es_creador ? '<span class="insignia">Creado por ti</span>' : ''}
+    </a>`;
+}

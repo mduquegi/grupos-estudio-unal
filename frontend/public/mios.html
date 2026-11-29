@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis grupos · Grupos de Estudio UNAL</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="logo" href="index.html">
+      <img src="img/escudo-unal.png" alt="Universidad Nacional de Colombia">
+      <span>Grupos de Estudio</span>
+    </a>
+    <nav>
+      <a href="index.html" class="enlace">Buscar</a>
+      <a href="crear.html" class="enlace">Crear grupo</a>
+      <a href="mios.html" class="enlace activo">Mis grupos</a>
+      <span id="saludo" class="saludo"></span>
+      <button id="salir" class="boton-secundario">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <h2>Mis grupos</h2>
+    <p class="ayuda">Incluye grupos próximos, finalizados y cancelados.</p>
+
+    <div class="pestanas pestanas-mios">
+      <button type="button" class="activa" data-filtro="creados">Creados por mí</button>
+      <button type="button" data-filtro="unido">Me uní</button>
+    </div>
+
+    <div id="resultados" class="lista-grupos"></div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="mios.js"></script>
+</body>
+</html>
