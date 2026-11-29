@@ -87,15 +87,23 @@ app.get('/api/grupos', async (req, res) => {
     const condiciones = ["g.estado <> 'cancelado'", 'g.fecha_hora >= NOW()'];
     const valores = [];
 
+    // Los filtros se validan antes de llegar a la BD: un valor mal formado es un 400, no un 500
     if (materia) {
-      valores.push(Number(materia));
+      const materiaId = Number(materia);
+      if (!Number.isInteger(materiaId) || materiaId <= 0) throw new ErrorNegocio(400, 'Materia inválida');
+      valores.push(materiaId);
       condiciones.push(`g.materia_id = $${valores.length}`);
     }
     if (modalidad) {
+      if (!MODALIDADES.includes(modalidad)) throw new ErrorNegocio(400, 'Modalidad inválida');
       valores.push(modalidad);
       condiciones.push(`g.modalidad = $${valores.length}`);
     }
     if (fecha) {
+      // Debe ser una fecha real con formato AAAA-MM-DD (rechaza "no-es-fecha" y "2026-02-30")
+      const valida = /^\d{4}-\d{2}-\d{2}$/.test(fecha) &&
+        !isNaN(Date.parse(fecha)) && new Date(fecha).toISOString().slice(0, 10) === fecha;
+      if (!valida) throw new ErrorNegocio(400, 'Fecha inválida: usa el formato AAAA-MM-DD');
       valores.push(fecha);
       // Comparamos el día en hora de Colombia, no en UTC
       condiciones.push(`(g.fecha_hora AT TIME ZONE 'America/Bogota')::date = $${valores.length}`);
